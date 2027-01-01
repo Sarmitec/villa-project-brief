@@ -28,11 +28,13 @@ body {
     justify-content: center;
     padding: 2rem 1rem;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 .container {
     width: 100%;
     max-width: 680px;
+    min-width: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     padding: 3rem 2.5rem;
@@ -62,6 +64,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.15em;
     color: var(--gold);
+    overflow-wrap: anywhere;
 }
 
 /* Progress Bar */
@@ -91,11 +94,12 @@ body {
 
 h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 5vw, 2rem);
     font-weight: 500;
     line-height: 1.25;
     margin-bottom: 1.75rem;
     color: var(--text-main);
+    overflow-wrap: anywhere;
 }
 
 /* Form Steps */
@@ -123,12 +127,14 @@ h2 {
 .option-label {
     display: flex;
     align-items: center;
+    min-width: 0;
     padding: 1.1rem 1.25rem;
     border: 1px solid var(--border);
     background: transparent;
     cursor: pointer;
     transition: var(--transition);
     font-size: 0.95rem;
+    overflow-wrap: anywhere;
 }
 
 .option-label:hover {
@@ -188,6 +194,7 @@ h2 {
 
 .text-input {
     width: 100%;
+    min-width: 0;
     padding: 0.95rem 1rem;
     background: var(--bg-dark);
     border: 1px solid var(--border);
@@ -212,12 +219,16 @@ h2 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: 2rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
 }
 
 .btn {
+    min-height: 48px;
+    max-width: 100%;
     padding: 0.9rem 2rem;
     font-family: inherit;
     font-size: 0.85rem;
@@ -226,6 +237,9 @@ h2 {
     cursor: pointer;
     transition: var(--transition);
     border: none;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .btn-prev {
@@ -247,6 +261,24 @@ h2 {
 
 .btn-next:hover, .btn-submit:hover {
     background: var(--gold-hover);
+}
+
+.dual-submit {
+    align-items: center;
+}
+
+.action-buttons {
+    display: flex;
+    flex: 1 1 380px;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.action-buttons .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: 0;
 }
 
 .btn-submit:disabled {
@@ -281,6 +313,11 @@ h2 {
     margin: 0 auto 2rem;
 }
 
+.success-screen .btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
 /* Anti-Spam Honeypot */
 .hp-field {
     position: absolute;
@@ -290,6 +327,96 @@ h2 {
 }
 
 @media (max-width: 600px) {
-    .container { padding: 2rem 1.5rem; }
-    h2 { font-size: 1.65rem; }
+    body {
+        justify-content: flex-start;
+        padding: 0.75rem;
+    }
+
+    .container {
+        padding: 1.5rem 1rem;
+    }
+
+    .brand-header {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .brand-title {
+        font-size: 1.35rem;
+    }
+
+    .brand-subtitle {
+        letter-spacing: 0.1em;
+    }
+
+    .progress-wrapper {
+        margin-bottom: 1.75rem;
+    }
+
+    h2 {
+        font-size: clamp(1.45rem, 6vw, 1.65rem);
+        margin-bottom: 1.25rem;
+    }
+
+    .option-label {
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .option-label input[type="radio"] {
+        margin-top: 0.2rem;
+    }
+
+    .btn-group {
+        align-items: stretch;
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+    }
+
+    .btn-group:not(.dual-submit) .btn-next {
+        flex: 1 1 9rem;
+        margin-left: 0;
+    }
+
+    .dual-submit {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dual-submit .btn-prev {
+        align-self: flex-start;
+    }
+
+    .action-buttons {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        flex: none;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .action-buttons .btn {
+        width: 100%;
+        min-height: 52px;
+    }
+
+    .text-input {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 1.25rem 0.85rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+    }
+
+    .option-label {
+        font-size: 0.9rem;
+    }
 }
