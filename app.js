@@ -119,6 +119,7 @@ function sendBrief(channel) {
     let deliveryUrl;
     let successMessage;
     let deliveryLinkText;
+    let openInCurrentTab = false;
     if (channel === 'gmail') {
         const subject = encodeURIComponent(`Villa Project Brief — ${nameVal}`);
         const body = encodeURIComponent(
@@ -133,9 +134,18 @@ function sendBrief(channel) {
             `• Email: ${emailVal}\n\n` +
             `Looking forward to your assessment.`
         );
-        deliveryUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ARNAUD_EMAIL)}&su=${subject}&body=${body}`;
-        deliveryLinkText = "Open Gmail draft";
-        successMessage = "Review the email draft and press Send in Gmail to submit your brief.";
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        if (isMobile) {
+            deliveryUrl = `mailto:${ARNAUD_EMAIL}?subject=${subject}&body=${body}`;
+            deliveryLinkText = "Open Email App";
+            openInCurrentTab = true;
+        } else {
+            deliveryUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ARNAUD_EMAIL)}&su=${subject}&body=${body}`;
+            deliveryLinkText = "Open Gmail draft";
+        }
+        successMessage = "Review the email draft and press Send in your email app to submit your brief.";
     } else if (channel === 'whatsapp') {
         const waText =
             `*New Villa Project Brief — BCI*\n\n` +
@@ -161,7 +171,6 @@ function sendBrief(channel) {
         console.warn('Could not save the local submission cooldown.', error);
     }
 
-    window.open(deliveryUrl, '_blank', 'noopener,noreferrer');
     const deliveryLink = document.getElementById('deliveryLink');
     deliveryLink.href = deliveryUrl;
     deliveryLink.textContent = deliveryLinkText;
@@ -169,4 +178,10 @@ function sendBrief(channel) {
     form.style.display = 'none';
     document.getElementById('progressWrapper').style.display = 'none';
     document.getElementById('successScreen').style.display = 'block';
+
+    if (openInCurrentTab) {
+        window.location.href = deliveryUrl;
+    } else {
+        window.open(deliveryUrl, '_blank', 'noopener,noreferrer');
+    }
 }
