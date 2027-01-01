@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCI | Bespoke Villa Project Brief — Arnaud Monaco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="brand-header">
+            <div>
+                <div class="brand-title">Arnaud Monaco</div>
+                <div class="brand-subtitle">Bespoke Villas · BCI Dubai & Abu Dhabi</div>
+            </div>
+        </header>
+
+        <div class="progress-wrapper" id="progressWrapper">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <form id="villaBriefForm" novalidate>
+            <!-- Security: Honeypot Trap against Bots -->
+            <input type="checkbox" id="botcheck" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off">
+
+            <!-- STEP 1: Location -->
+            <div class="step active" data-step="1">
+                <span class="step-counter">Step 01 of 05</span>
+                <h2>Which emirate and community are you considering?</h2>
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="location" value="Dubai — Palm Jumeirah">
+                        Dubai — Palm Jumeirah
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="location" value="Dubai — Dubai Hills Estate">
+                        Dubai — Dubai Hills Estate
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="location" value="Dubai — Al Barari">
+                        Dubai — Al Barari
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="location" value="Dubai — Jumeirah Islands">
+                        Dubai — Jumeirah Islands
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="location" value="Dubai — Emirates Hills">
+                        Dubai — Emirates Hills
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="location" value="Abu Dhabi — Saadiyat / Jubail / Yas">
+                        Abu Dhabi — Saadiyat / Jubail / Yas Island
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="location" value="Other" id="otherLocationRadio">
+                        Other Community
+                    </label>
+                </div>
+
+                <div class="input-group" id="otherLocationBox">
+                    <label for="customLocation">Specify Community Name</label>
+                    <input type="text" id="customLocation" class="text-input" placeholder="e.g., District One, Tilal Al Ghaf..." maxlength="100">
+                </div>
+
+                <div class="error-msg" id="error-1">Please select or specify a location to continue.</div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-next" onclick="nextStep(1)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Buying Status -->
+            <div class="step" data-step="2">
+                <span class="step-counter">Step 02 of 05</span>
+                <h2>Where are you in the buying process?</h2>
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="property_status" value="Already own the plot / villa">
+                        I already own the plot / villa
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="property_status" value="Found property — pricing works before offer">
+                        I found a property & want to price works before making an offer
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="property_status" value="Exploring areas and options for 2027">
+                        Still exploring areas and options for 2027
+                    </label>
+                </div>
+
+                <div class="error-msg" id="error-2">Please select your current stage.</div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(2)">← Back</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep(2)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Scope of Work -->
+            <div class="step" data-step="3">
+                <span class="step-counter">Step 03 of 05</span>
+                <h2>What type of project do you have in mind?</h2>
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="scope_of_work" value="Full Demolition & Custom Rebuild">
+                        Full Demolition & Custom Rebuild (From scratch)
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="scope_of_work" value="Major Structural & Interior Renovation">
+                        Major Structural & Interior Renovation
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="scope_of_work" value="Turnkey Interior Fit-out & Furnishing">
+                        Turnkey Interior Fit-out & Furnishing
+                    </label>
+                </div>
+
+                <div class="error-msg" id="error-3">Please select the scope of work.</div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(3)">← Back</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep(3)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- STEP 4: Budget -->
+            <div class="step" data-step="4">
+                <span class="step-counter">Step 04 of 05</span>
+                <h2>What is your realistic budget for the works?</h2>
+                <div class="options-grid">
+                    <label class="option-label">
+                        <input type="radio" name="budget" value="AED 1.5M – 3M (~USD 400K – 800K)">
+                        AED 1.5M – 3M (~USD 400K – 800K)
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="budget" value="AED 3M – 5M (~USD 800K – 1.35M)">
+                        AED 3M – 5M (~USD 800K – 1.35M)
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="budget" value="AED 5M – 10M (~USD 1.35M – 2.7M)">
+                        AED 5M – 10M (~USD 1.35M – 2.7M)
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="budget" value="AED 10M – 20M (~USD 2.7M – 5.4M)">
+                        AED 10M – 20M (~USD 2.7M – 5.4M)
+                    </label>
+                    <label class="option-label">
+                        <input type="radio" name="budget" value="AED 20M+ (~USD 5.4M+)">
+                        AED 20M+ (~USD 5.4M+)
+                    </label>
+                </div>
+
+                <div class="error-msg" id="error-4">Please select an estimated budget range.</div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(4)">← Back</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep(4)">Continue →</button>
+                </div>
+            </div>
+
+            <!-- STEP 5: Contact & Delivery Channel -->
+            <div class="step" data-step="5">
+                <span class="step-counter">Step 05 of 05</span>
+                <h2>Where should Arnaud send your straight assessment?</h2>
+                
+                <div class="input-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="name" class="text-input" placeholder="e.g., John Doe" required maxlength="80">
+                </div>
+
+                <div class="input-group">
+                    <label for="whatsapp">WhatsApp / Phone Number (with country code) *</label>
+                    <input type="tel" id="whatsapp" name="phone" class="text-input" placeholder="e.g., +971 50 123 4567" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" class="text-input" placeholder="name@company.com" required>
+                </div>
+
+                <div class="error-msg" id="error-5">Please enter a valid name, phone number, and email address.</div>
+
+                <div class="btn-group dual-submit">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(5)">← Back</button>
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-submit" onclick="sendBrief('gmail')">Send via Gmail</button>
+                        <button type="button" class="btn btn-submit" onclick="sendBrief('whatsapp')">Send via WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <section class="success-screen" id="successScreen" aria-live="polite">
+            <h3>Your brief is ready</h3>
+            <p id="successMessage"></p>
+            <a class="btn btn-submit" id="deliveryLink" target="_blank" rel="noopener noreferrer">Open message</a>
+        </section>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
